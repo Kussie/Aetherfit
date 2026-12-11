@@ -229,6 +229,10 @@ public sealed class DesignApplyService
             settings, "Aetherfit (single-slot apply)", SingleSlotModKey);
         if (result != PenumbraApiEc.Success)
             Plugin.Log.Warning("Failed to apply associated mod {Mod} for single-slot apply: {Result}", mod.Directory, result);
+
+        // Unlike a full design apply, Glamourer's single-slot IPC never triggers Penumbra to reload -
+        // without this, a newly (de)activated mod's files don't actually show up on the character.
+        plugin.Penumbra.RedrawLocalPlayer();
     }
 
     private void ApplyDesignCore(Guid id, List<Guid> beforeLayerIds, List<Guid> afterLayerIds, bool quiet = false,
