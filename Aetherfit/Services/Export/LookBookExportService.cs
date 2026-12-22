@@ -77,7 +77,7 @@ public sealed class LookBookExportService
 
             items.Add((id, outfit.Name, imageStorage.GetCoverPath(id)));
         }
-        items.Sort((a, b) => string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase));
+        items.Sort((a, b) => NaturalStringComparer.OrdinalIgnoreCase.Compare(a.Name, b.Name));
 
         if (items.Count == 0)
         {
