@@ -941,9 +941,13 @@ public partial class MainWindow : Window, IDisposable
 
         if (IconTextButton(FontAwesomeIcon.Random, randomLabel))
         {
-            var err = ApplyRandomDesign();
+            var err = HasAnyFilter ? ApplyRandomFilteredDesign() : ApplyRandomDesign();
             if (err != null) Plugin.ChatGui.PrintError($"{Plugin.ChatPrefix}{err}");
         }
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip(HasAnyFilter
+                ? "Picks from matching designs. With Hidden on, only hidden designs qualify."
+                : "Picks from available, non-hidden designs. Set a filter to narrow the selection.");
         ImGui.SameLine();
 
         using (ImRaii.Disabled(!AnyDesignHasTags()))
@@ -1093,6 +1097,16 @@ public partial class MainWindow : Window, IDisposable
     public string? ReapplyLastWorn(bool quiet = false) => Track(plugin.DesignApply.ReapplyLastWorn(quiet));
 
     public string? ApplyRandomDesign() => Track(plugin.DesignApply.ApplyRandomDesign());
+
+    // Only the main window button uses the active filters.
+    private string? ApplyRandomFilteredDesign()
+    {
+        // During a refresh the tree is already new while CachedOutfits, which most filters read, is still the old set.
+        if (IsRefreshing)
+            return "Designs are still loading. Try again when the refresh finishes.";
+
+        return Track(plugin.DesignApply.ApplyRandomFrom(CollectVisibleDesignIds()));
+    }
 
     public string? ApplyRandomByTags(IReadOnlyCollection<string> tags, bool favouritesOnly = false)
         => Track(plugin.DesignApply.ApplyRandomByTags(tags, favouritesOnly));
