@@ -26,7 +26,7 @@ It adds the following functionality:
 - Browse designs by tags
 - Add screenshots to designs
 - Get AI-suggested tags for a design based on its own screenshots, powered by a local, on-device image tagger — nothing is ever uploaded anywhere
-- Apply a random design to your character or a random design based on a selection of tags
+- Apply Random respects the main window's active filters. You can also pick a random design by tags.
 - The ability to apply a random design (Or random design based on tags) to a character when logging in
 - Share your design gallery with friends
 - Associate designs with specific jobs

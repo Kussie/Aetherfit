@@ -506,6 +506,21 @@ public sealed class DesignApplyService
         return ApplyResult.Ok(pick);
     }
 
+    // For the main window's active filters. Doesn't check IsUsable: the caller has already checked Hidden and
+    // the design sources, and with the Hidden filter on, hidden designs are exactly what's wanted.
+    internal ApplyResult ApplyRandomFrom(IEnumerable<Guid> filteredIds)
+    {
+        var ids = filteredIds
+            .Where(plugin.Configuration.CachedOutfits.ContainsKey)
+            .ToList();
+        if (ids.Count == 0)
+            return Fail("No designs to pick from with the current filters.");
+
+        var pick = PickRandomDesign(ids);
+        ApplyDesignById(pick);
+        return ApplyResult.Ok(pick);
+    }
+
     public ApplyResult ApplyRandomByTags(IReadOnlyCollection<string> tags, bool favouritesOnly = false)
     {
         if (tags.Count == 0)
